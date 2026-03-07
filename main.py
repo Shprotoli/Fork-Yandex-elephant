@@ -1,8 +1,9 @@
 # импортируем библиотеки
+import os
+import json
 from flask import Flask, request
 import logging
-
-import json
+from waitress import serve
 
 app = Flask(__name__)
 
@@ -84,4 +85,6 @@ def get_suggests(user_id):
 
 
 if __name__ == '__main__':
-    app.run()
+    port = int(os.environ.get("PORT", 8000))
+    serve(app, host='0.0.0.0', port=port)
+    # app.run()
