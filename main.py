@@ -1,7 +1,6 @@
 # импортируем библиотеки
 import os
-import json
-from flask import Flask, request
+from flask import Flask, request, jsonify
 import logging
 from waitress import serve
 
@@ -33,7 +32,7 @@ def main():
 
     logging.info(f'Response:  {response!r}')
 
-    return json.dumps(response)
+    return jsonify(response)
 
 
 def handle_dialog(req, res):
